@@ -207,7 +207,6 @@ function maxDiscount(cardsHtml) {
 // ---------------------------------------------------------------------
 function renderPage(n) {
   const { html: cards } = extractOfferCards(n.id);
-  const off = maxDiscount(cards);
   const url = `${SITE_URL}/${n.id}`;
   const chips = n.chips.map((c) => `<li class="chip">${c}</li>`).join('\n        ');
   const otherLinks = NICHES.filter((o) => o.id !== n.id)
@@ -266,14 +265,13 @@ ${TRACKING_HEAD}
         <span class="category-icon">${n.icon}</span>
         <p class="eyebrow">${n.name}</p>
       </div>
-      <h1>Até ${off}% OFF em <span class="hl">${n.topic}</span></h1>
+      <h1>Ofertas de <span class="hl">${n.topic}</span> todo dia no seu celular</h1>
       <p class="hero-sub">${n.sub}</p>
 
       <div class="niche-cta-wrap">
         <p class="free-badge"><span aria-hidden="true">✓</span> 100% GRÁTIS</p>
         <!-- TODO: o href é preenchido pelo script.js a partir do config.js (env var do Portainer) -->
         <a href="#" class="cta-button niche-cta">ENTRAR NO GRUPO</a>
-        <p class="vagas-counter" data-category="${n.id}">⚡ Restam <strong class="vagas-num">--</strong> vagas hoje</p>
       </div>
 
 
@@ -326,7 +324,6 @@ ${TRACKING_HEAD}
       <h2>${n.finalTitle}</h2>
       <p>Entre agora no grupo, é grátis — e as próximas ofertas já chegam no seu celular.</p>
       <a href="#" class="cta-button niche-cta">${n.cta}</a>
-      <p class="vagas-counter" data-category="${n.id}">⚡ Restam <strong class="vagas-num">--</strong> vagas hoje</p>
     </div>
   </section>
 
@@ -354,10 +351,6 @@ ${TRACKING_HEAD}
         <h4>Posso sair quando quiser?</h4>
         <p>Pode, a qualquer momento. É só sair do grupo — sem burocracia.</p>
       </div>
-      <div class="faq-item">
-        <h4>Posso entrar nos outros grupos também?</h4>
-        <p>Pode sim! Temos grupos de Casa, Informática, Games, Impressão 3D, Achadinhos e Motocross — <a class="text-link" href="/">veja todos</a>.</p>
-      </div>
     </div>
   </section>
 
@@ -384,18 +377,11 @@ ${TRACKING_HEAD}
     </svg>
     <span>Radar</span> de Ofertas
   </div>
-  <p>De impressão 3D a jogo novo, sempre tem uma promoção esperando por você.</p>
-  <div class="footer-links">
-    <a href="/">Todos os grupos</a>
-    ${otherLinks}
-  </div>
-  <p class="disclaimer">Este site é independente e não possui vínculo com as marcas ou lojas citadas nas ofertas. Preços e disponibilidade podem mudar a qualquer momento.</p>
+  <p>Ofertas de ${n.topic} selecionadas, direto no seu celular.</p>
+  <p class="disclaimer">Este site é independente e não possui vínculo com as marcas ou lojas citadas. Somos afiliados da Shopee e do Mercado Livre e podemos ganhar comissão pelas compras feitas pelos links, sem custo extra para você. Preços e disponibilidade podem mudar a qualquer momento.</p>
 </footer>
 
-<!-- Pop-ups de "fulano entrou no grupo agora" -->
-<div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
-
-<script src="/script.js?v=12"></script>
+<script src="/script.js?v=13"></script>
 <script src="/niche.js?v=3"></script>
 </body>
 </html>

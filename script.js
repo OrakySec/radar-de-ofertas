@@ -304,6 +304,8 @@ document.querySelectorAll('.offers-wrap').forEach((wrap) => {
 // preso no mesmo número pra sempre.
 // =====================================================================
 (function () {
+  // Páginas de nicho (anúncios): sem contador de vagas nem pop-ups de "entrou no grupo".
+  if (window.RADAR_NICHE) return;
   const CATEGORIES = [
     { id: 'casa',         label: 'Casa & Eletrodomésticos', accentVar: '--green'  },
     { id: 'informatica',  label: 'PC & Informática',        accentVar: '--cyan'   },
